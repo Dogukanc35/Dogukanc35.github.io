@@ -53,7 +53,7 @@ export function exportCSV(data, filename = 'fittrack-veriler.csv') {
 }
 
 // Bir kapsayıcı içindeki ilk SVG'yi PNG olarak indir
-export function exportSvgAsPng(container, filename = 'grafik.png', bg = '#0a0e27') {
+export function exportSvgAsPng(container, filename = 'grafik.png', bg = '#0b0f14') {
   if (!container) return
   const svg = container.querySelector('svg')
   if (!svg) return

@@ -3,6 +3,7 @@ import Modal from './Modal'
 import { useApp } from '../context/AppContext'
 import { PROGRAM_NAMES, PROGRAM_TEMPLATES } from '../data/demoData'
 import { formatDateTR } from '../utils/helpers'
+import { TrashIcon } from './Icons'
 
 export default function ProgramModal({ open, onClose, dKey }) {
   const { setDayProgram, deleteDay, data } = useApp()
@@ -18,7 +19,6 @@ export default function ProgramModal({ open, onClose, dKey }) {
     e.preventDefault()
     const name = custom.trim()
     if (!name) return
-    // özel ad için boş hareket listesiyle başlat
     setDayProgram(dKey, name, false)
     setCustom('')
     onClose()
@@ -29,42 +29,38 @@ export default function ProgramModal({ open, onClose, dKey }) {
       open={open}
       onClose={onClose}
       title={`Program Seç · ${formatDateTR(dKey, { short: true })}`}
-      maxWidth="max-w-xl"
+      maxWidth="max-w-lg"
     >
-      <p className="text-sm opacity-70 mb-4">
-        Hazır bir program seç (örnek hareketlerle gelir) ya da kendi programını oluştur.
+      <p className="text-sm text-muted mb-4">
+        Hazır bir program seç veya kendi program adını oluştur.
       </p>
 
-      <div className="grid sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {PROGRAM_NAMES.map((name) => (
           <button
             key={name}
+            type="button"
             onClick={() => choose(name)}
-            className="glass !rounded-xl p-4 text-left hover:scale-[1.03] hover:-translate-y-0.5 transition-all"
+            className="card-muted p-4 text-left transition-colors active:opacity-80 hover:border-[var(--accent)]"
           >
-            <div className="font-bold mb-1">{name}</div>
-            <div className="text-xs opacity-60">
-              {PROGRAM_TEMPLATES[name].length} hareket ·{' '}
-              {PROGRAM_TEMPLATES[name]
-                .slice(0, 2)
-                .map((e) => e.name.split(' ')[0])
-                .join(', ')}
-              …
+            <div className="font-semibold text-base">{name}</div>
+            <div className="text-xs text-muted mt-1">
+              {PROGRAM_TEMPLATES[name].length} hareket
             </div>
           </button>
         ))}
       </div>
 
-      <form onSubmit={addCustom} className="mt-5 pt-5 border-t border-white/10">
-        <label className="block text-sm font-medium mb-2 opacity-80">Özel program adı</label>
+      <form onSubmit={addCustom} className="mt-5 pt-5 border-t" style={{ borderColor: 'var(--border)' }}>
+        <label className="block text-sm font-medium mb-2 text-muted">Özel program adı</label>
         <div className="flex gap-2">
           <input
             className="input-field"
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
-            placeholder="Örn: Full Body, Push Day…"
+            placeholder="Örn: Full Body, Push Day..."
           />
-          <button type="submit" className="btn-neon shrink-0">
+          <button type="submit" className="btn-primary shrink-0">
             Oluştur
           </button>
         </div>
@@ -72,14 +68,15 @@ export default function ProgramModal({ open, onClose, dKey }) {
 
       {hasDay && (
         <button
+          type="button"
           onClick={() => {
             deleteDay(dKey)
             onClose()
           }}
-          className="btn-ghost w-full mt-4 !text-accent"
-          style={{ color: '#ff006e' }}
+          className="btn-secondary w-full mt-4"
         >
-          🗑 Bu günün programını sil
+          <TrashIcon size={18} />
+          Bu günün programını sil
         </button>
       )}
     </Modal>

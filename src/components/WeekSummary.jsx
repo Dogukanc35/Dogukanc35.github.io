@@ -1,20 +1,7 @@
 import { useMemo } from 'react'
 import { useApp } from '../context/AppContext'
 import { currentWeekKeys, TR_DAYS } from '../utils/helpers'
-
-function StatCard({ icon, label, value, sub, delay = 0 }) {
-  return (
-    <div
-      className="glass p-5 hover:scale-[1.04] hover:-translate-y-1 transition-all duration-300 animate-fade-in"
-      style={{ animationDelay: `${delay}ms`, opacity: 0 }}
-    >
-      <div className="text-2xl mb-2">{icon}</div>
-      <div className="text-3xl font-extrabold neon-text">{value}</div>
-      <div className="text-sm font-medium mt-1">{label}</div>
-      {sub && <div className="text-xs opacity-60 mt-0.5">{sub}</div>}
-    </div>
-  )
-}
+import { CheckIcon } from './Icons'
 
 export default function WeekSummary() {
   const { data } = useApp()
@@ -39,64 +26,49 @@ export default function WeekSummary() {
   }, [data])
 
   return (
-    <section className="mt-8">
-      <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-        <span>📅</span> Haftanın Özeti
-      </h3>
-
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          icon="✅"
-          label="Tamamlanan"
-          value={stats.completed}
-          sub={`${stats.planned} planlı günden`}
-          delay={0}
-        />
-        <StatCard
-          icon="🏋️"
-          label="Toplam Hareket"
-          value={stats.totalExercises}
-          sub="bu hafta yapılan"
-          delay={80}
-        />
-        <StatCard
-          icon="⚡"
-          label="Toplam Hacim"
-          value={`${stats.totalVolume.toFixed(0)}`}
-          sub="kg (tamamlanan)"
-          delay={160}
-        />
-        <StatCard
-          icon="🔥"
-          label="Tutarlılık"
-          value={`%${stats.planned ? Math.round((stats.completed / 7) * 100) : 0}`}
-          sub="haftalık (7 gün)"
-          delay={240}
-        />
+    <section className="card p-4 sm:p-5 space-y-4">
+      <div className="flex items-center justify-between">
+        <h3 className="text-base font-bold">Bu Hafta</h3>
+        <span className="text-xs text-muted tabular-nums">
+          {stats.completed} / {stats.planned} gün tamamlandı
+        </span>
       </div>
 
-      {/* Haftalık mini takvim çubuğu */}
-      <div className="glass mt-4 p-4 flex justify-between gap-2">
+      <div className="grid grid-cols-3 gap-2.5">
+        <div className="card-muted p-3 text-center">
+          <div className="text-xl font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
+            {stats.completed}
+          </div>
+          <div className="text-xs text-muted mt-0.5">Gün</div>
+        </div>
+        <div className="card-muted p-3 text-center">
+          <div className="text-xl font-bold tabular-nums">{stats.totalExercises}</div>
+          <div className="text-xs text-muted mt-0.5">Hareket</div>
+        </div>
+        <div className="card-muted p-3 text-center">
+          <div className="text-xl font-bold tabular-nums">{stats.totalVolume.toFixed(0)}</div>
+          <div className="text-xs text-muted mt-0.5">Hacim (kg)</div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-7 gap-1.5">
         {stats.weekKeys.map((k, i) => {
           const d = data[k]
           const done = d?.completed
           const planned = !!d
           return (
-            <div key={k} className="flex-1 flex flex-col items-center gap-2">
-              <div className="text-xs opacity-60">{TR_DAYS[i]}</div>
+            <div key={k} className="flex flex-col items-center gap-1.5">
+              <div className="text-[11px] text-muted">{TR_DAYS[i]}</div>
               <div
-                className="w-full h-12 rounded-lg transition-all duration-300 hover:scale-105 flex items-center justify-center text-xs"
+                className="w-full h-10 rounded-lg flex items-center justify-center text-xs border"
                 style={{
-                  background: done
-                    ? 'linear-gradient(180deg, rgba(39,174,96,0.5), rgba(39,174,96,0.15))'
-                    : planned
-                      ? 'linear-gradient(180deg, rgba(102,126,234,0.45), rgba(102,126,234,0.12))'
-                      : 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  background: done ? 'var(--accent-soft)' : planned ? 'var(--surface-2)' : 'transparent',
+                  borderColor: done ? 'var(--accent)' : 'var(--border)',
+                  color: done ? 'var(--accent)' : 'var(--text-muted)',
                 }}
                 title={d ? d.program : 'Boş'}
               >
-                {done ? '✓' : planned ? '•' : ''}
+                {done ? <CheckIcon size={15} /> : planned ? '•' : ''}
               </div>
             </div>
           )

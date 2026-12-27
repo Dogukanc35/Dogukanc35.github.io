@@ -23,7 +23,7 @@ export default function ExerciseForm({ initial, onSubmit, onCancel }) {
   return (
     <form onSubmit={submit} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium mb-1.5 opacity-80">Hareket Adı *</label>
+        <label className="block text-sm font-medium mb-1.5 text-muted">Hareket Adı *</label>
         <input
           className="input-field"
           value={form.name}
@@ -34,9 +34,9 @@ export default function ExerciseForm({ initial, onSubmit, onCancel }) {
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium mb-1.5 opacity-80">Set x Tekrar</label>
+          <label className="block text-sm font-medium mb-1.5 text-muted">Set x Tekrar</label>
           <input
             className="input-field"
             value={form.sets}
@@ -45,12 +45,13 @@ export default function ExerciseForm({ initial, onSubmit, onCancel }) {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1.5 opacity-80">Ağırlık (kg)</label>
+          <label className="block text-sm font-medium mb-1.5 text-muted">Ağırlık (kg)</label>
           <input
             type="number"
+            inputMode="decimal"
             step="0.5"
             min="0"
-            className="input-field"
+            className="input-field tabular-nums"
             value={form.weight}
             onChange={set('weight')}
             placeholder="40"
@@ -58,18 +59,18 @@ export default function ExerciseForm({ initial, onSubmit, onCancel }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium mb-1.5 opacity-80">Dinlenme</label>
+          <label className="block text-sm font-medium mb-1.5 text-muted">Dinlenme</label>
           <input
             className="input-field"
             value={form.rest}
             onChange={set('rest')}
-            placeholder="90-120s"
+            placeholder="90s"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1.5 opacity-80">Taktik / Not</label>
+          <label className="block text-sm font-medium mb-1.5 text-muted">Taktik / Not</label>
           <input
             className="input-field"
             value={form.tactic}
@@ -80,11 +81,11 @@ export default function ExerciseForm({ initial, onSubmit, onCancel }) {
       </div>
 
       <div className="flex gap-3 pt-2">
-        <button type="submit" className="btn-neon flex-1">
+        <button type="submit" className="btn-primary flex-1">
           {initial ? 'Güncelle' : 'Ekle'}
         </button>
         {onCancel && (
-          <button type="button" onClick={onCancel} className="btn-ghost">
+          <button type="button" onClick={onCancel} className="btn-secondary">
             İptal
           </button>
         )}

@@ -96,21 +96,56 @@ export function linearRegression(points) {
   }
 }
 
-// Ağırlığa göre renk (koyu = ağır)
+// Ağırlığa göre renk (koyu yeşil = hafif, parlak yeşil = ağır)
 export function weightToColor(weight, min, max) {
-  if (max === min) return '#667eea'
+  if (max === min) return '#22c55e'
   const t = (weight - min) / (max - min) // 0..1
-  // hafif (mavi-mor) -> ağır (pembe-kırmızı)
   const stops = [
-    [102, 126, 234], // #667eea
-    [118, 75, 162], // #764ba2
-    [255, 0, 110], // #ff006e
+    [35, 83, 62],   // muted emerald
+    [22, 163, 74],  // #16a34a
+    [34, 197, 94],  // #22c55e
   ]
   const seg = t * (stops.length - 1)
   const i = Math.min(Math.floor(seg), stops.length - 2)
   const f = seg - i
   const c = stops[i].map((v, k) => Math.round(v + (stops[i + 1][k] - v) * f))
   return `rgb(${c[0]}, ${c[1]}, ${c[2]})`
+}
+
+// "4x8-12" veya "3x10" metninden set sayısı ve hedef tekrar sayısını çıkar
+export function parseSetsSpec(setsStr) {
+  const str = String(setsStr || '').trim()
+  const match = str.match(/(\d+)\s*[xX×]\s*(\d+)(?:\s*-\s*(\d+))?/)
+  if (match) {
+    const sets = Math.max(1, Math.min(20, parseInt(match[1], 10) || 3))
+    const reps = Math.max(1, parseInt(match[3] || match[2], 10) || 10)
+    return { sets, reps }
+  }
+  const single = str.match(/^(\d+)$/)
+  if (single) {
+    return { sets: Math.max(1, Math.min(20, parseInt(single[1], 10) || 3)), reps: 10 }
+  }
+  return { sets: 3, reps: 10 }
+}
+
+// "90-120s" veya "60" veya "2 dk" metninden dinlenme saniyesini çıkar
+export function parseRestSeconds(restStr) {
+  const str = String(restStr || '').toLowerCase().trim()
+  if (!str) return 90
+  if (str.includes('dk') || str.includes('min')) {
+    const m = str.match(/(\d+(?:\.\d+)?)/)
+    if (m) return Math.max(15, Math.min(600, Math.round(parseFloat(m[1]) * 60)))
+  }
+  const m = str.match(/(\d+)/)
+  if (m) return Math.max(15, Math.min(600, parseInt(m[1], 10)))
+  return 90
+}
+
+export function formatTimer(seconds) {
+  const s = Math.max(0, Math.floor(seconds))
+  const min = Math.floor(s / 60)
+  const rem = s % 60
+  return `${min}:${String(rem).padStart(2, '0')}`
 }
 
 export function uid() {

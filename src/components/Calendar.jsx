@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { TR_DAYS, TR_MONTHS, dateKey, weekdayIndex } from '../utils/helpers'
 import { useApp } from '../context/AppContext'
+import { ChevronLeftIcon, ChevronRightIcon } from './Icons'
 
 export default function Calendar({ selected, onSelect }) {
   const { data, today } = useApp()
@@ -8,7 +9,7 @@ export default function Calendar({ selected, onSelect }) {
   const [view, setView] = useState({ y: sel.getFullYear(), m: sel.getMonth() })
 
   const firstOfMonth = new Date(view.y, view.m, 1)
-  const startOffset = weekdayIndex(firstOfMonth) // Pzt=0
+  const startOffset = weekdayIndex(firstOfMonth)
   const daysInMonth = new Date(view.y, view.m + 1, 0).getDate()
 
   const cells = []
@@ -23,18 +24,28 @@ export default function Calendar({ selected, onSelect }) {
   return (
     <div className="select-none">
       <div className="flex items-center justify-between mb-4">
-        <button onClick={prevMonth} className="btn-ghost !px-3 !py-1.5" aria-label="Önceki ay">
-          ‹
+        <button
+          type="button"
+          onClick={prevMonth}
+          className="btn-icon"
+          aria-label="Önceki ay"
+        >
+          <ChevronLeftIcon size={20} />
         </button>
-        <div className="font-bold text-lg">
+        <div className="font-bold text-base">
           {TR_MONTHS[view.m]} {view.y}
         </div>
-        <button onClick={nextMonth} className="btn-ghost !px-3 !py-1.5" aria-label="Sonraki ay">
-          ›
+        <button
+          type="button"
+          onClick={nextMonth}
+          className="btn-icon"
+          aria-label="Sonraki ay"
+        >
+          <ChevronRightIcon size={20} />
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 mb-2 text-center text-xs font-semibold opacity-60">
+      <div className="grid grid-cols-7 gap-1 mb-2 text-center text-xs font-medium text-muted">
         {TR_DAYS.map((d) => (
           <div key={d}>{d}</div>
         ))}
@@ -53,23 +64,27 @@ export default function Calendar({ selected, onSelect }) {
           return (
             <button
               key={key}
+              type="button"
               onClick={() => onSelect(key)}
-              className={`relative aspect-square rounded-xl text-sm font-semibold flex items-center justify-center transition-all duration-200 hover:scale-110 ${
-                isSelected ? 'scale-105' : ''
-              }`}
+              className="relative aspect-square rounded-xl text-sm font-semibold tabular-nums flex items-center justify-center transition-colors min-h-[42px]"
               style={{
                 background: isSelected
-                  ? 'linear-gradient(135deg, #667eea, #ff006e)'
-                  : hasProgram
-                    ? completed
-                      ? 'rgba(39, 174, 96, 0.22)'
-                      : 'rgba(102, 126, 234, 0.18)'
-                    : 'rgba(255,255,255,0.04)',
-                border: isToday
-                  ? '2px solid #ff006e'
-                  : '1px solid rgba(255,255,255,0.08)',
-                boxShadow: isSelected ? '0 4px 18px rgba(255,0,110,0.45)' : 'none',
-                color: isSelected ? '#fff' : 'inherit',
+                  ? 'var(--accent)'
+                  : completed
+                    ? 'var(--accent-soft)'
+                    : hasProgram
+                      ? 'var(--surface-2)'
+                      : 'transparent',
+                border: isToday && !isSelected
+                  ? '2px solid var(--accent)'
+                  : hasProgram && !isSelected
+                    ? '1px solid var(--border)'
+                    : '1px solid transparent',
+                color: isSelected
+                  ? 'var(--accent-text)'
+                  : completed
+                    ? 'var(--accent)'
+                    : 'var(--text)',
               }}
               title={day ? day.program : 'Program yok'}
             >
@@ -77,7 +92,9 @@ export default function Calendar({ selected, onSelect }) {
               {hasProgram && !isSelected && (
                 <span
                   className="absolute bottom-1 w-1.5 h-1.5 rounded-full"
-                  style={{ background: completed ? '#27ae60' : '#667eea' }}
+                  style={{
+                    background: completed ? 'var(--accent)' : 'var(--text-muted)',
+                  }}
                 />
               )}
             </button>
@@ -85,15 +102,18 @@ export default function Calendar({ selected, onSelect }) {
         })}
       </div>
 
-      <div className="flex items-center gap-4 mt-4 text-xs opacity-70 flex-wrap">
+      <div className="flex items-center gap-4 mt-4 text-xs text-muted flex-wrap">
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full" style={{ background: '#27ae60' }} /> Tamamlandı
+          <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'var(--accent)' }} />
+          Tamamlandı
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full" style={{ background: '#667eea' }} /> Planlı
+          <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'var(--text-muted)' }} />
+          Planlı
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full border-2" style={{ borderColor: '#ff006e' }} /> Bugün
+          <span className="w-2.5 h-2.5 rounded-full border-2" style={{ borderColor: 'var(--accent)' }} />
+          Bugün
         </span>
       </div>
     </div>
