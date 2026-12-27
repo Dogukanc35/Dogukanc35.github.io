@@ -17,7 +17,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
           recharts: ['recharts'],
           react: ['react', 'react-dom', 'react-router-dom'],
         },
