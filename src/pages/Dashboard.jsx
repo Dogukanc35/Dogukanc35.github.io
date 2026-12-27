@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useApp } from '../context/AppContext'
-import Hero3D from '../components/Hero3D'
 import Calendar from '../components/Calendar'
 import WorkoutCard from '../components/WorkoutCard'
 import WeekSummary from '../components/WeekSummary'
@@ -14,8 +13,6 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-8">
-      <Hero3D />
-
       {/* 2 sütunlu ana alan */}
       <div className="grid lg:grid-cols-5 gap-6 items-start">
         {/* Sol: Takvim */}
