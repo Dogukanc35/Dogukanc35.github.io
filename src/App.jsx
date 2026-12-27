@@ -1,6 +1,5 @@
 import { Suspense, lazy } from 'react'
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
-import Background3D from './components/Background3D'
 import Navbar from './components/Navbar'
 
 const Dashboard = lazy(() => import('./pages/Dashboard'))
@@ -26,7 +25,6 @@ export default function App() {
 
   return (
     <>
-      <Background3D />
       <Navbar />
       <main className="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pt-28 pb-16">
         <div key={location.pathname} className="page-enter">
